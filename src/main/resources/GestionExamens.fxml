@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.urgence.controllers.GestionExamensController"
+            prefWidth="1200" prefHeight="780"
+            stylesheets="@css/labo.css">
+
+    <!-- ── SIDEBAR ── -->
+    <left>
+        <VBox styleClass="sidebar" BorderPane.alignment="CENTER">
+            <VBox styleClass="logo-wrap">
+                <ImageView fitWidth="170" preserveRatio="true" pickOnBounds="true">
+                    <image><Image url="@Images/logo_revive.png"/></image>
+                </ImageView>
+                <Label styleClass="logo-sub" text="Laboratoire &amp; Imagerie Médicale"/>
+            </VBox>
+
+            <Label styleClass="nav-section" text="NAVIGATION"/>
+
+            <Button mnemonicParsing="false" styleClass="nav-item"
+                    text="🏠  Tableau de Bord" onAction="#showDashboard"
+                    onMouseEntered="#onSidebarHoverEnter" onMouseExited="#onSidebarHoverExit"/>
+            <Button mnemonicParsing="false" styleClass="nav-item, active"
+                    text="🔬  Examens Demandés" onAction="#showExamens"/>
+            <Button mnemonicParsing="false" styleClass="nav-item"
+                    text="📋  Résultats d'Examens" onAction="#showResultats"
+                    onMouseEntered="#onSidebarHoverEnter" onMouseExited="#onSidebarHoverExit"/>
+            <Button mnemonicParsing="false" styleClass="nav-item"
+                    text="📄  Rapport du Biologiste" onAction="#showRapport"
+                    onMouseEntered="#onSidebarHoverEnter" onMouseExited="#onSidebarHoverExit"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <VBox styleClass="sidebar-card">
+                <Label styleClass="sc-title" text="MODULE"/>
+                <Label styleClass="sc-alert" text="Labo &amp; Imagerie"/>
+                <Label style="-fx-text-fill: rgba(255,255,255,0.50); -fx-font-size: 10px;" text="v2.0"/>
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- ── MAIN ── -->
+    <center>
+        <VBox styleClass="main" BorderPane.alignment="CENTER">
+
+            <!-- Topbar -->
+            <HBox styleClass="topbar">
+                <VBox spacing="2">
+                    <Label styleClass="page-title" text="Examens Demandés"/>
+                    <Label styleClass="page-sub" text="Liste et gestion des examens médicaux"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <HBox styleClass="user-chip">
+                    <VBox alignment="CENTER_RIGHT" styleClass="user-info">
+                        <Label styleClass="user-name" text="Biologiste"/>
+                        <Label styleClass="user-role" text="Labo &amp; Imagerie"/>
+                    </VBox>
+                    <Label styleClass="user-av" text="B"/>
+                </HBox>
+            </HBox>
+            <Region styleClass="topbar-stripe"/>
+
+            <!-- Contenu -->
+            <VBox spacing="16" style="-fx-padding: 24 28;" VBox.vgrow="ALWAYS">
+
+                <!-- Barre de recherche -->
+                <HBox spacing="12" alignment="CENTER_LEFT"
+                      style="-fx-background-color: white; -fx-background-radius: 16;
+                             -fx-padding: 14 20;
+                             -fx-effect: dropshadow(gaussian,rgba(11,78,162,0.10),12,0,0,4);
+                             -fx-border-color: rgba(11,78,162,0.08); -fx-border-radius: 16; -fx-border-width: 1;">
+                    <Label text="🔍" style="-fx-font-size: 16px;"/>
+                    <TextField fx:id="tfRecherche"
+                               promptText="Rechercher par type d'examen, nom ou prénom du patient…"
+                               HBox.hgrow="ALWAYS"
+                               styleClass="text-field"/>
+                    <Button onAction="#handleRecherche"
+                            style="-fx-background-color: #0B4EA2; -fx-text-fill: white; -fx-font-size: 13px;
+                                   -fx-font-weight: bold; -fx-background-radius: 10;
+                                   -fx-padding: 9 20; -fx-cursor: hand;"
+                            text="Rechercher"/>
+                </HBox>
+
+                <!-- Barre d'actions CRUD -->
+                <HBox spacing="10" alignment="CENTER_LEFT"
+                      style="-fx-background-color: white; -fx-background-radius: 16;
+                             -fx-padding: 14 20;
+                             -fx-effect: dropshadow(gaussian,rgba(11,78,162,0.10),12,0,0,4);
+                             -fx-border-color: rgba(11,78,162,0.08); -fx-border-radius: 16; -fx-border-width: 1;">
+
+                    <Button onAction="#ouvrirAjouter" text="Ajouter"
+                            style="-fx-background-color: white; -fx-text-fill: #0B4EA2;
+                                   -fx-font-size: 13px; -fx-font-weight: bold;
+                                   -fx-background-radius: 10; -fx-padding: 9 22;
+                                   -fx-border-color: #0B4EA2; -fx-border-radius: 10; -fx-border-width: 1.5;
+                                   -fx-cursor: hand;"/>
+
+                    <Button onAction="#ouvrirModifier" text="Modifier"
+                            style="-fx-background-color: white; -fx-text-fill: #0B4EA2;
+                                   -fx-font-size: 13px; -fx-font-weight: bold;
+                                   -fx-background-radius: 10; -fx-padding: 9 22;
+                                   -fx-border-color: #0B4EA2; -fx-border-radius: 10; -fx-border-width: 1.5;
+                                   -fx-cursor: hand;"/>
+
+                    <Button onAction="#ouvrirSupprimer" text="Supprimer"
+                            style="-fx-background-color: white; -fx-text-fill: #0B4EA2;
+                                   -fx-font-size: 13px; -fx-font-weight: bold;
+                                   -fx-background-radius: 10; -fx-padding: 9 22;
+                                   -fx-border-color: #0B4EA2; -fx-border-radius: 10; -fx-border-width: 1.5;
+                                   -fx-cursor: hand;"/>
+
+                    <!-- Séparateur -->
+                    <Region prefWidth="1" prefHeight="36"
+                            style="-fx-background-color: #E2E8F0;"/>
+
+                    <!-- Tout sélectionner -->
+                    <Button onAction="#toutSelectionner" text="☑  Tout sélectionner"
+                            style="-fx-background-color: #F8FAFC; -fx-text-fill: #475569;
+                                   -fx-font-size: 12px; -fx-font-weight: bold;
+                                   -fx-background-radius: 10; -fx-padding: 9 16;
+                                   -fx-border-color: #CBD5E1; -fx-border-radius: 10; -fx-border-width: 1.5;
+                                   -fx-cursor: hand;"/>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblMessageActions" text="" styleClass="stat-hint"/>
+                </HBox>
+
+                <!-- Barre de filtres -->
+                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="filters">
+                    <Label text="Filtrer :" styleClass="field-label"/>
+                    <Button fx:id="btnFiltreAll" text="Tous" onAction="#filtrerTous"
+                            styleClass="filter-btn, active"/>
+                    <Button fx:id="btnFiltreAttente" text="⏳  En attente" onAction="#filtrerEnAttente"
+                            styleClass="filter-btn"/>
+                    <Button fx:id="btnFiltreRealise" text="✅  Réalisé" onAction="#filtrerRealise"
+                            styleClass="filter-btn, green"/>
+                    <Button fx:id="btnFiltreUrgent" text="⚠  Urgent" onAction="#filtrerUrgent"
+                            styleClass="filter-btn, orange"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblMessage" text=""
+                           style="-fx-text-fill: #0B4EA2; -fx-font-weight: bold; -fx-font-size: 12px;"/>
+                </HBox>
+
+                <!-- Liste des examens -->
+                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="scroll">
+                    <VBox fx:id="containerExamens" spacing="12" style="-fx-padding: 4 2;"/>
+                </ScrollPane>
+
+            </VBox>
+        </VBox>
+    </center>
+
+</BorderPane>
